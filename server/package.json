@@ -1,0 +1,60 @@
+{
+  "name": "smartuni-server",
+  "version": "1.0.0",
+  "description": "Smart University Management & Learning Portal Backend",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "seed:admin": "tsx src/scripts/seedAdmin.ts",
+    "test": "vitest run",
+    "test:auth": "tsx src/tests/auth.test.ts",
+    "test:org": "tsx src/tests/organization.test.ts",
+    "test:teacher": "tsx src/tests/teacher.test.ts",
+    "test:proposal": "tsx src/tests/proposal.test.ts",
+    "test:workspace": "tsx src/tests/workspace.test.ts",
+    "test:lms": "tsx src/tests/lms.test.ts",
+    "test:grading": "tsx src/tests/grading.test.ts",
+    "test:fees": "tsx src/tests/fees.test.ts",
+    "test:calendar": "tsx src/tests/calendar.test.ts",
+    "test:helpdesk": "tsx src/tests/helpdesk.test.ts",
+    "test:analytics": "tsx src/tests/analytics.test.ts",
+    "test:alumni": "tsx src/tests/alumni.test.ts",
+    "test:all": "tsx src/tests/auth.test.ts && tsx src/tests/organization.test.ts && tsx src/tests/teacher.test.ts && tsx src/tests/proposal.test.ts && tsx src/tests/workspace.test.ts && tsx src/tests/lms.test.ts && tsx src/tests/grading.test.ts && tsx src/tests/fees.test.ts && tsx src/tests/calendar.test.ts && tsx src/tests/helpdesk.test.ts && tsx src/tests/analytics.test.ts && tsx src/tests/alumni.test.ts",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.3.1",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.5.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cookie-parser": "^1.4.7",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/node": "^20.14.10",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.3",
+    "vitest": "^1.6.0"
+  },
+  "keywords": [
+    "university-management",
+    "lms",
+    "ai-supervisor",
+    "express",
+    "typescript",
+    "mongoose"
+  ],
+  "author": "SmartUni Team",
+  "license": "MIT"
+}

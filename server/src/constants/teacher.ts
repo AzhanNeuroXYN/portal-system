@@ -1,0 +1,41 @@
+export enum VerificationStatus {
+  PENDING = 'PENDING',
+  VERIFIED = 'VERIFIED',
+  REJECTED = 'REJECTED',
+}
+
+export enum EmploymentType {
+  FULL_TIME = 'FULL_TIME',
+  PART_TIME = 'PART_TIME',
+  VISITING = 'VISITING',
+  ADJUNCT = 'ADJUNCT',
+  CONTRACT = 'CONTRACT',
+}
+
+export enum ProfileVisibility {
+  PUBLIC = 'PUBLIC',
+  CAMPUS_ONLY = 'CAMPUS_ONLY',
+  PRIVATE = 'PRIVATE',
+}
+
+export enum ProficiencyLevel {
+  BEGINNER = 'BEGINNER',
+  INTERMEDIATE = 'INTERMEDIATE',
+  ADVANCED = 'ADVANCED',
+  EXPERT = 'EXPERT',
+}
+
+export enum PublicationType {
+  JOURNAL_ARTICLE = 'JOURNAL_ARTICLE',
+  CONFERENCE_PAPER = 'CONFERENCE_PAPER',
+  BOOK = 'BOOK',
+  BOOK_CHAPTER = 'BOOK_CHAPTER',
+  REVIEW_ARTICLE = 'REVIEW_ARTICLE',
+  OTHER = 'OTHER',
+}
+
+export enum ProjectStatus {
+  ONGOING = 'ONGOING',
+  COMPLETED = 'COMPLETED',
+  CANCELLED = 'CANCELLED',
+}

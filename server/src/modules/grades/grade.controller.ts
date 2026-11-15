@@ -1,0 +1,54 @@
+import { Request, Response, NextFunction } from 'express';
+import { GradingService } from '../../services/grading/grading.service.js';
+import { Grade } from '../../models/Grade.js';
+import { Types } from 'mongoose';
+import { ApiResponse } from '../../utils/apiResponse.js';
+
+export class GradeController {
+  public static async finalizeCourseGrades(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const universityId = req.user!.universityId;
+      const instructorUserId = req.user!.userId;
+      const callerRole = req.user!.role;
+      const data = await GradingService.finalizeCourseGrades(
+        universityId,
+        req.params.courseId,
+        instructorUserId,
+        callerRole
+      );
+      ApiResponse.success(res, 'Course grades calculated and finalized successfully', data);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async getMyTranscript(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const universityId = req.user!.universityId;
+      const studentId = req.user!.userId;
+      const transcript = await GradingService.getStudentTranscript(universityId, studentId);
+      ApiResponse.success(res, 'Academic transcript retrieved successfully', { transcript });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async getCourseGrades(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const universityId = req.user!.universityId;
+      const courseId = req.params.courseId;
+
+      const grades = await Grade.find({
+        courseId: new Types.ObjectId(courseId),
+        universityId: new Types.ObjectId(universityId),
+      })
+        .populate('studentId', 'firstName lastName email identifier')
+        .populate('semesterId', 'name academicYear')
+        .sort({ gradeLetter: 1, totalMarks: -1 });
+
+      ApiResponse.success(res, 'Course final grades retrieved successfully', { grades });
+    } catch (error) {
+      next(error);
+    }
+  }
+}
