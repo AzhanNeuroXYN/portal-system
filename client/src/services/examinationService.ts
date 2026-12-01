@@ -9,6 +9,7 @@ import {
   UpdateExamPayload,
   SaveResultPayload,
   BatchSaveResultsPayload,
+  SaveSemesterPayload,
 } from '../types/examination.js';
 import { ICourse } from '../types/lms.js';
 
@@ -88,7 +89,34 @@ export const examinationService = {
   },
 
   async getMyTranscript(): Promise<ITranscript> {
-    const response = await apiClient.get<ApiResponse<{ transcript: ITranscript }>>('/grades/transcript/my');
-    return response.data.data!.transcript;
+    const response = await apiClient.get<any>('/grades/transcript/my');
+    const resData = response.data?.data;
+    if (resData && resData.transcript) {
+      return resData.transcript;
+    }
+    return (resData as ITranscript) || {
+      semesters: [],
+      cgpa: 0,
+      overallCgpa: 0,
+      totalCreditsAttempted: 0,
+      totalCreditsEarned: 0,
+      totalEarnedCredits: 0,
+      totalCoursesCompleted: 0,
+      academicStanding: 'Good Standing',
+      generatedAt: new Date().toISOString(),
+    };
+  },
+
+  async saveSemester(payload: SaveSemesterPayload): Promise<{ savedRecord: any; transcript: ITranscript }> {
+    const response = await apiClient.post<ApiResponse<{ savedRecord: any; transcript: ITranscript }>>(
+      '/grades/semesters',
+      payload
+    );
+    return response.data.data!;
+  },
+
+  async deleteSemester(semesterId: string): Promise<ITranscript> {
+    const response = await apiClient.delete<ApiResponse<ITranscript>>(`/grades/semesters/${semesterId}`);
+    return response.data.data!;
   },
 };

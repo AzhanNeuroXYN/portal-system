@@ -37,6 +37,7 @@ import { CourseViewerPage } from './pages/student/CourseViewerPage.js';
 import { ExamManagerPage } from './pages/teacher/ExamManagerPage.js';
 import { GradingPage } from './pages/teacher/GradingPage.js';
 import { MyTranscriptPage } from './pages/student/MyTranscriptPage.js';
+import { CgpaTrackerPage } from './pages/student/CgpaTrackerPage.js';
 import { FeeStructuresPage } from './pages/admin/FeeStructuresPage.js';
 import { AccountsDashboardPage } from './pages/admin/AccountsDashboardPage.js';
 import { MyFeeLedgerPage } from './pages/student/MyFeeLedgerPage.js';
@@ -374,6 +375,15 @@ export const App: React.FC = () => {
               element={
                 <ProtectedRoute allowedRoles={['STUDENT']}>
                   <MyTranscriptPage />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="student/cgpa-tracker"
+              element={
+                <ProtectedRoute allowedRoles={['STUDENT']}>
+                  <CgpaTrackerPage />
                 </ProtectedRoute>
               }
             />

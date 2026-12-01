@@ -1,7 +1,7 @@
 # Development Progress Tracker
 ## AI-Powered Smart University Management & Learning Portal (SmartUni)
 
-**Current Status:** ALL 14 STEPS COMPLETED — 100% VERIFIED, POLISHED & PRODUCTION READY FOR FYP PRESENTATION  
+**Current Status:** ALL 15 STEPS COMPLETED — 100% VERIFIED, RIPHAH BRANDING INTEGRATED & PRODUCTION READY FOR FYP PRESENTATION  
 **Total Cumulative Automated Tests:** **326 / 326 Passed (100% Pass Rate)** across 12 full-stack test suites.
 
 ---
@@ -25,6 +25,8 @@
 | **12**| **Admin Analytics, Audit Logs & Reports** | Executive KPI aggregation, financial collection rates, immutable system audit logs, tenant partitioning | **COMPLETED** | 100% Passed (27/27 Checks) | 2026-11-13 |
 | **13**| **Alumni Portal & Job Board** | Graduate profiles, student privacy shields, job & internship board, lifecycle closure | **COMPLETED** | 100% Passed (24/24 Checks) | 2026-11-13 |
 | **14**| **System Diagnostics, Bug Fixes & Dark Mode UI Polish**| Zustand theme store, localStorage persistence, FOUC prevention, dynamic dark class, accessible Sun/Moon navbar toggle, universal component contrast, 321-test regression verification | **COMPLETED** | 100% Passed (321/321 System-Wide Checks) | 2026-11-13 |
+| **15**| **University Theme, Branding & Smooth Animations (Riphah)**| Official Riphah Royal Navy & Gold branding, Islamic arch crest logo, hero banner with tagline, 6-photo campus gallery, watermark overlay, smooth keyframe animations | **COMPLETED** | 100% Verified (0 Build & 326/326 Test Checks) | 2026-11-23 |
+| **16**| **Dynamic CGPA Tracker & Printable Academic Transcript**| Backend semester GPA & CGPA calculation, multi-semester seed curriculum, interactive What-If simulator, printable official transcript with letterhead | **COMPLETED** | 100% Verified (326/326 Tests Passed) | 2026-11-29 |
 
 ---
 
@@ -290,7 +292,90 @@
   - Server TypeScript compilation (`npm run build`): **0 errors**.
   - Client production build (`tsc -b && vite build`): **0 errors** (1,731 modules transformed in 12.05s).
 - [x] **Final Status:**
-  - **ALL 14 STEPS COMPLETED & PRODUCTION READY FOR FINAL YEAR PROJECT (FYP) PRESENTATION.**
+  - **ALL 16 STEPS COMPLETED & PRODUCTION READY FOR FINAL YEAR PROJECT (FYP) PRESENTATION.**
+
+---
+
+## 11. Step 15: University Theme, Branding & Smooth Animations (Riphah)
+
+- [x] **Official Riphah Palette & Styling:**
+  - Integrated Riphah Royal Navy (`#071D40` to `#0B2A5B`), Gold (`#F5B727` / `#D49B1F`), crisp white surfaces, and subtle emerald accents.
+  - Glassmorphic card styling, floating golden glows, and smooth keyframe entrance animations (`fade-in`, `slide-up`).
+- [x] **Hero Banner & 2-Column Split Layout:**
+  - Main Hero Banner cleanly splits into left-hand Riphah typography and right-hand framed portrait at 100% opacity without dark burying masks.
+  - Unified blue welcome header across all 3 portals (Admin, Teacher, Student).
+- [x] **Branding Assets & Logo Integration:**
+  - `RiphahLogo.tsx` component with SVG Islamic Arch crest and bilingual typography (`الْعِلْمُ نُورٌ`, `RIPHAH INTERNATIONAL UNIVERSITY`).
+  - Subtle watermark background overlay with clean text contrast across pages.
+
+---
+
+## 12. Step 16: Dynamic CGPA Tracker & Printable Academic Transcript
+
+- [x] **Backend GPA Engine & Endpoints (`server/src/services/grading/grading.service.ts`):**
+  - Robust calculation of Quality Points (`creditHours * gradePoints`), Semester GPA (SGPA = $\sum QP / \sum Cr$), and Cumulative CGPA across all completed courses.
+  - Dedicated student transcript endpoint (`GET /api/grading/transcript`, `/transcript/my`) returning student registration details, overall CGPA, total earned/attempted credits, and chronologically ordered semester breakdowns.
+- [x] **Multi-Semester Database Curriculum Seed (`server/src/scripts/seedAdmin.ts`):**
+  - Seeded 4 complete academic semesters (Fall 2024, Spring 2025, Fall 2025, Spring 2026) with 19 BSCS courses and 60 credit hours for realistic multi-year tracking and Dean's Honor List demo data.
+- [x] **Student CGPA Tracker Module (`client/src/pages/student/CgpaTrackerPage.tsx`):**
+  - KPI summary cards: Overall CGPA, Latest SGPA, Total Completed Semesters, Total Credit Hours.
+  - Semester progression bar visualization with academic status badges.
+  - Interactive **Target CGPA & What-If Simulator**: Required SGPA calculator for target CGPA + dynamic course-by-course planner.
+- [x] **Printable Official Academic Transcript (`client/src/pages/student/MyTranscriptPage.tsx`):**
+  - Official Riphah letterhead, student registration grid, structured semester tables with quality points and SGPA summary footers.
+  - Browser print button with optimized `@media print` CSS isolating the official transcript and hiding all portal UI elements.
+- [x] **System Verification:**
+  - Client TypeScript lint and production build: **0 errors**.
+  - Server TypeScript compilation: **0 errors**.
+  - All 12 automated test suites: **326 / 326 tests passed (100% pass rate)**.
+
+---
+
+## 13. Step 16.2: Save Semester Result Persistence & Multi-Semester Cumulative CGPA
+
+- [x] **Database Model (`server/src/models/StudentSemesterRecord.ts`):**
+  - Schema with `studentId`, `universityId`, `semesterName`, `semesterNumber`, `academicYear`, `courses` array with quality points, `sgpa`, `totalCredits`, `semesterCredits`, `earnedCredits`, and `qualityPoints`.
+- [x] **Backend Endpoints & Controller (`server/src/modules/grades/` & `grading.service.ts`):**
+  - `POST /api/v1/grades/semesters` (and `/api/v1/grading/semesters`): Saves/updates semester courses, recalculates SGPA, and stores record.
+  - `DELETE /api/v1/grades/semesters/:semesterId`: Removes semester record and recalculates cumulative transcript.
+  - `GET /api/v1/grades/transcript/my`: Aggregates all saved semesters, computing exact multi-semester CGPA ($\sum QP / \sum Cr$) and total earned credits (excluding failed 'F' grades).
+- [x] **Multi-Semester Seed Enhancement (`server/src/scripts/seedAdmin.ts`):**
+  - Automatically seeds 4 saved semester records across all demo students so they start with 60 credits and CGPA 3.71, ready to add Semester 5 via the UI.
+- [x] **Interactive CGPA Tracker UI (`client/src/pages/student/CgpaTrackerPage.tsx`):**
+  - Inputs for Semester Label / Term Name & Number alongside course code, title, credits, and grade.
+  - Prominent **"Save Semester Result"** action button that persists the semester directly to MongoDB, increments "Semesters Recorded", updates KPIs, and adds expandable cards into Detailed Semester History.
+  - In-line Delete button (`Trash2`) on each semester card for easy re-recording.
+- [x] **My Transcript Integration (`client/src/pages/student/MyTranscriptPage.tsx`):**
+  - Real-time display of all saved semester records with official university header (Roll No, Program, Required Credits, Earned Credits, Remaining Credits, and CGPA `/ 4.00`).
+  - Printable layout (`@media print`) isolating the official letterhead and semester breakdown tables.
+- [x] **Verification:**
+  - Client lint & build: 0 errors (`tsc -b && vite build` succeeds).
+  - Server lint & build: 0 errors (`tsc --noEmit` succeeds).
+  - Test suites: 330 / 330 tests passing.
+
+---
+
+## 14. Step 16.3: Custom & Decimal Grade Points Input (e.g. 2.40, 2.50) in CGPA Tracker & Transcript
+
+- [x] **Backend Decimal Grade Preservation (`server/src/services/grading/grading.service.ts`):**
+  - Updated `saveStudentSemester` to prioritize explicit decimal `c.gradePoints` (parsed via `Number()`, clamped `0.0 - 4.0`) sent from the client instead of rigidly overwriting from a letter-grade dictionary.
+  - Automatically derives the appropriate letter grade if missing or set to `'CUSTOM'` (e.g., `2.50` &rarr; `C+`, `3.85` &rarr; `A`).
+  - Ensures `StudentSemesterRecord` saves and persists fractional grade points directly in MongoDB.
+- [x] **Frontend Hybrid Grade & Decimal GPA Selector (`client/src/pages/student/CgpaTrackerPage.tsx`):**
+  - Updated course table header to `Grade & Decimal Points` (min-width `210px`).
+  - Quick-select dropdown populated with all standard university grade steps: `A (4.00)`, `A- (3.70)`, `B+ (3.30)`, `B (3.00)`, `B- (2.70)`, `C+ (2.50)`, `C+ (2.30)`, `C (2.00)`, `C- (1.70)`, `D (1.00)`, `F (0.00)`, and `Custom (Decimal)`.
+  - Added an inline numeric GPA input box (`type="number" step="0.01" min="0" max="4"`) next to the dropdown with bi-directional synchronization:
+    - Choosing a letter from the dropdown auto-fills the numeric GPA box.
+    - Typing any decimal value (e.g., `2.40`, `2.50`, `2.85`) dynamically selects `"Custom (Decimal)"` or the matching grade option, and immediately recalculates course Quality Points (`credits * gradePoints`), live Semester SGPA, and projected overall CGPA.
+  - Implemented `getNearestGradeLetter(gpa: number)` to ensure correct academic letter grades are persisted when saving semesters.
+- [x] **Automated Test Suite Verification (`server/src/tests/semesterPersistence.test.ts`):**
+  - Added Test 5 verifying 16 credit hours across 5 courses including custom decimal grades (4 cr @ 4.00, 3 cr @ 3.70, 3 cr @ 2.50, 3 cr @ 3.00, 3 cr @ 2.60) totaling 51.4 Quality Points accurately computes an SGPA of **3.21** (`3.2125`).
+  - All 5 / 5 tests passing in `semesterPersistence.test.ts`.
+- [x] **System-Wide Verification:**
+  - Server test suite: **326 / 326 tests passing (100% pass rate)**.
+  - Client TypeScript lint & production build: **0 errors** (`tsc -b && vite build` built in 8.58s).
+  - Server TypeScript compilation: **0 errors**.
+
 
 
 

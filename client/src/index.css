@@ -4,65 +4,69 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 214 32% 98%;
+    --foreground: 220 50% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 220 50% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 220 50% 12%;
 
-    --primary: 201 96% 32%;
-    --primary-foreground: 210 40% 98%;
+    /* Riphah Royal Navy Primary */
+    --primary: 215 80% 15%;
+    --primary-foreground: 45 90% 96%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 214 30% 94%;
+    --secondary-foreground: 215 80% 15%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 214 25% 94%;
+    --muted-foreground: 215 20% 45%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Riphah Gold Accent */
+    --accent: 43 65% 50%;
+    --accent-foreground: 215 80% 15%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 201 96% 32%;
+    --border: 215 25% 88%;
+    --input: 215 25% 88%;
+    --ring: 43 65% 50%;
 
-    --radius: 0.5rem;
+    --radius: 0.625rem;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
+    /* Deep Midnight Navy Background for Dark Theme */
+    --background: 218 60% 6%;
     --foreground: 210 40% 98%;
 
-    --card: 222.2 84% 4.9%;
+    --card: 218 55% 10%;
     --card-foreground: 210 40% 98%;
 
-    --popover: 222.2 84% 4.9%;
+    --popover: 218 55% 10%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 199 89% 48%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    /* In Dark Mode, Primary has a luminous golden/navy touch */
+    --primary: 43 75% 55%;
+    --primary-foreground: 218 60% 6%;
 
-    --secondary: 217.2 32.6% 17.5%;
+    --secondary: 218 45% 16%;
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 218 40% 16%;
+    --muted-foreground: 215 20% 65%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 43 75% 55%;
+    --accent-foreground: 218 60% 6%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 199 89% 48%;
+    --border: 218 40% 20%;
+    --input: 218 40% 20%;
+    --ring: 43 75% 55%;
   }
 
   * {
@@ -70,14 +74,63 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   }
 }
 
+/* Custom Riphah Utility Classes & Smooth Gradients */
+.riphah-gradient-navy {
+  background: linear-gradient(135deg, #071f3d 0%, #0b2e59 50%, #031024 100%);
+}
+
+.riphah-gradient-gold {
+  background: linear-gradient(135deg, #c5a045 0%, #dfb858 50%, #9e7a28 100%);
+}
+
+.riphah-gradient-hero {
+  background: linear-gradient(120deg, rgba(7, 31, 61, 0.94) 0%, rgba(11, 46, 89, 0.88) 55%, rgba(3, 16, 36, 0.96) 100%);
+}
+
+.riphah-glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(229, 207, 146, 0.35);
+}
+
+.dark .riphah-glass {
+  background: rgba(8, 23, 44, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(197, 160, 69, 0.25);
+}
+
+/* Watermark background container */
+.riphah-watermark-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.riphah-watermark-overlay::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 500px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 115' fill='none'%3E%3Cpath d='M50 4 C65 18, 90 32, 90 60 C90 85, 78 105, 50 110 C22 105, 10 85, 10 60 C10 32, 35 18, 50 4 Z' stroke='%23C5A045' stroke-width='2' fill='none' opacity='0.04'/%3E%3Cpath d='M50 24 C53 35, 62 44, 62 55 C62 65, 55 72, 50 78 C45 72, 38 65, 38 55 C38 44, 47 35, 50 24 Z' fill='%23C5A045' opacity='0.03'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
+  z-index: 0;
+}
+
 /* Comprehensive dark mode theme mappings for seamless contrast across all portal pages */
 .dark .bg-white {
-  background-color: #0f172a !important;
+  background-color: #08172c !important;
 }
 
 .dark .text-slate-900 {
@@ -99,23 +152,23 @@
 .dark .border-slate-100,
 .dark .border-slate-200,
 .dark .border-slate-300 {
-  border-color: #334155 !important;
+  border-color: #172f52 !important;
 }
 
 .dark .bg-slate-50 {
-  background-color: #1e293b !important;
+  background-color: #0c1f3b !important;
 }
 
 .dark .bg-slate-100 {
-  background-color: #1e293b !important;
+  background-color: #0c1f3b !important;
   color: #e2e8f0 !important;
 }
 
 .dark input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]),
 .dark select,
 .dark textarea {
-  background-color: #1e293b !important;
-  border-color: #334155 !important;
+  background-color: #0a1c36 !important;
+  border-color: #1a3861 !important;
   color: #f8fafc !important;
 }
 
@@ -125,7 +178,7 @@
 }
 
 .dark select option {
-  background-color: #0f172a !important;
+  background-color: #061427 !important;
   color: #f8fafc !important;
 }
 
@@ -134,14 +187,14 @@
 }
 
 .dark thead tr {
-  background-color: #1e293b !important;
-  border-color: #334155 !important;
+  background-color: #0c1f3b !important;
+  border-color: #172f52 !important;
 }
 
 .dark tbody tr {
-  border-color: #334155 !important;
+  border-color: #172f52 !important;
 }
 
 .dark tbody tr:hover {
-  background-color: rgba(30, 41, 59, 0.6) !important;
+  background-color: rgba(12, 31, 59, 0.7) !important;
 }

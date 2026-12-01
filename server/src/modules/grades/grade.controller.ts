@@ -27,7 +27,43 @@ export class GradeController {
       const universityId = req.user!.universityId;
       const studentId = req.user!.userId;
       const transcript = await GradingService.getStudentTranscript(universityId, studentId);
-      ApiResponse.success(res, 'Academic transcript retrieved successfully', { transcript });
+      ApiResponse.success(res, 'Academic transcript retrieved successfully', {
+        transcript,
+        ...transcript,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async saveStudentSemester(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const universityId = req.user!.universityId;
+      const studentId = req.user!.userId;
+      const data = await GradingService.saveStudentSemester(universityId, studentId, req.body);
+      ApiResponse.success(res, 'Semester record saved successfully', data);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async deleteStudentSemester(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const universityId = req.user!.universityId;
+      const studentId = req.user!.userId;
+      const data = await GradingService.deleteStudentSemester(universityId, studentId, req.params.semesterId);
+      ApiResponse.success(res, 'Semester record deleted successfully', data);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async getStudentSemesters(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const universityId = req.user!.universityId;
+      const studentId = req.user!.userId;
+      const data = await GradingService.getStudentTranscript(universityId, studentId);
+      ApiResponse.success(res, 'Semester records retrieved successfully', data);
     } catch (error) {
       next(error);
     }

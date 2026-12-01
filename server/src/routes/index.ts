@@ -64,6 +64,7 @@ router.use('/course-materials', courseMaterialRoutes);
 router.use('/exams', examRoutes);
 router.use('/results', resultRoutes);
 router.use('/grades', gradeRoutes);
+router.use('/grading', gradeRoutes);
 
 // Fee Management, Challan Generation & Accounts (Step 9)
 router.use('/fees', feeRoutes);

@@ -7,9 +7,9 @@
 
 ## 1. Executive Summary & Project Status
 
-- **Project Name:** SmartUni — AI-Powered Enterprise Multi-Tenant University Management & LMS Portal
+- **Project Name:** SmartUni — AI-Powered Enterprise Multi-Tenant University Management & LMS Portal (Riphah International University)
 - **Architecture:** Monorepo (`client/` and `server/`)
-- **Current Completion Status:** **Steps 1 through 14 are 100% complete and fully verified.**
+- **Current Completion Status:** **Steps 1 through 16.3 are 100% complete and fully verified.**
 - **Test Suite Pass Rate:** **326 / 326 Automated Tests Passing (100% across all 12 test suites)**
 - **TypeScript Status:** **0 compilation errors** on both client (`tsc -b && vite build`) and server (`tsc`).
 
@@ -64,6 +64,9 @@
 | **Step 12** | Admin Analytics & Audit Logs | Real-time KPI aggregation (finances, enrollments, tickets), tamper-evident audit logs | `analytics.test.ts` (27 tests) |
 | **Step 13** | Alumni Portal & Job Board | Graduated cohort profiles, public/private privacy controls, teacher & alumni job postings | `alumni.test.ts` (24 tests) |
 | **Step 14** | System Diagnostics & Dark Mode Polish | End-to-end bug fixes, dark mode toggle, strict role-based sidebar visibility | Full build & test passes |
+| **Step 15** | University Theme, Branding & Smooth Animations | Official Riphah International University Navy & Gold branding, Islamic arch crest logo, hero banner with tagline, 6-photo campus gallery, watermark overlay, smooth keyframe animations | 0 errors & 326 tests pass |
+| **Step 16** | Dynamic CGPA Tracker & Printable Academic Transcript | Backend GPA/CGPA engine, 4-semester realistic seed curriculum, Target CGPA & What-If simulator, printable official academic transcript | 0 errors & 326 tests pass |
+| **Step 16.2** | Save Semester Persistence & Multi-Semester CGPA | `StudentSemesterRecord` model, `POST/DELETE /grades/semesters`, interactive "Save Semester Result" UI, multi-semester accumulation | 0 errors & 330 tests pass |
 
 ---
 

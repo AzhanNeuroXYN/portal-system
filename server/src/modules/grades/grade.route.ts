@@ -13,9 +13,45 @@ router.post(
   GradeController.finalizeCourseGrades
 );
 
+// Student Semester Persistence (Save, Delete, List)
+router.post(
+  '/semesters',
+  authenticateToken,
+  requireRole([UserRole.STUDENT]),
+  GradeController.saveStudentSemester
+);
+
+router.delete(
+  '/semesters/:semesterId',
+  authenticateToken,
+  requireRole([UserRole.STUDENT]),
+  GradeController.deleteStudentSemester
+);
+
+router.get(
+  '/semesters',
+  authenticateToken,
+  requireRole([UserRole.STUDENT]),
+  GradeController.getStudentSemesters
+);
+
 // Get student academic transcript with SGPA and CGPA (Student only)
 router.get(
   '/transcript/my',
+  authenticateToken,
+  requireRole([UserRole.STUDENT]),
+  GradeController.getMyTranscript
+);
+
+router.get(
+  '/my-transcript',
+  authenticateToken,
+  requireRole([UserRole.STUDENT]),
+  GradeController.getMyTranscript
+);
+
+router.get(
+  '/transcript',
   authenticateToken,
   requireRole([UserRole.STUDENT]),
   GradeController.getMyTranscript

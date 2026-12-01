@@ -69,41 +69,91 @@ export interface IGrade {
 }
 
 export interface CourseGradeItem {
-  gradeId: string;
-  courseId: string;
-  code: string;
-  title: string;
+  gradeId?: string;
+  courseId?: string;
+  code?: string;
+  courseCode?: string;
+  title?: string;
+  courseTitle?: string;
   creditHours: number;
   totalMarks: number;
+  marks?: number;
   gradeLetter: string;
   gpa: number;
+  gradePoints?: number;
   qualityPoints: number;
   finalizedAt?: string;
 }
 
+export interface StudentTranscriptInfo {
+  id?: string;
+  name: string;
+  firstName?: string;
+  lastName?: string;
+  email: string;
+  rollNumber: string;
+  identifier?: string;
+  program?: string;
+  department?: string;
+  universityName?: string;
+  universityCode?: string;
+  creditsRequired?: number;
+  creditsEarned?: number;
+  remainingCredits?: number;
+}
+
 export interface SemesterTranscript {
-  semester: {
-    _id: string;
-    name: string;
-    academicYear: string;
-    status: string;
+  id?: string;
+  _id?: string;
+  semesterId?: string;
+  semesterName?: string;
+  semesterNumber?: number;
+  academicYear?: string;
+  semester?: {
+    _id?: string;
+    name?: string;
+    academicYear?: string;
+    status?: string;
     startDate?: string;
     endDate?: string;
   };
   courses: CourseGradeItem[];
   sgpa: number;
   totalCredits: number;
+  semesterCredits?: number;
   earnedCredits: number;
+  qualityPoints?: number;
+  isCustom?: boolean;
 }
 
 export interface ITranscript {
+  student?: StudentTranscriptInfo;
   semesters: SemesterTranscript[];
   cgpa: number;
+  overallCgpa?: number;
   totalCreditsAttempted: number;
   totalCreditsEarned: number;
+  totalEarnedCredits?: number;
   totalCoursesCompleted: number;
+  creditsRequired?: number;
+  remainingCredits?: number;
   academicStanding: string;
   generatedAt: string;
+}
+
+export interface SaveSemesterPayload {
+  semesterId?: string;
+  semesterName: string;
+  semesterNumber?: number;
+  academicYear?: string;
+  courses: Array<{
+    courseCode: string;
+    courseTitle: string;
+    creditHours: number;
+    marks?: number;
+    gradeLetter?: string;
+    gradePoints?: number;
+  }>;
 }
 
 export interface CreateExamPayload {

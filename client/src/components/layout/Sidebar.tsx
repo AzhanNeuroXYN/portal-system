@@ -27,6 +27,7 @@ import { useAppStore } from '../../store/useAppStore.js';
 import { useAuthStore } from '../../store/useAuthStore.js';
 import { cn } from '../../utils/cn.js';
 import { Badge } from '../ui/badge.js';
+import { RiphahLogo } from '../common/RiphahLogo.js';
 
 interface NavItem {
   name: string;
@@ -64,6 +65,7 @@ export const Sidebar: React.FC = () => {
         { name: 'Project Workspace', href: '/student/workspace', icon: FolderGit2, badge: 'Projects' },
         { name: 'My Courses & LMS', href: '/student/courses', icon: BookOpen, badge: 'LMS' },
         { name: 'My Transcript & CGPA', href: '/student/transcript', icon: Award, badge: 'Grades' },
+        { name: 'CGPA Tracker & Simulator', href: '/student/cgpa-tracker', icon: TrendingUp, badge: 'Target' },
         { name: 'Fee Ledger & Challans', href: '/student/fees', icon: CreditCard, badge: 'Fees' },
       ],
     });
@@ -139,14 +141,15 @@ export const Sidebar: React.FC = () => {
         isSidebarOpen ? 'w-64' : 'w-20'
       )}
     >
-      <div className="flex h-16 items-center px-4 border-b border-slate-100 dark:border-slate-800">
+      <div className="flex h-16 items-center px-3 border-b border-slate-100 dark:border-slate-800">
         {isSidebarOpen ? (
-          <div>
-            <span className="font-bold text-slate-800 tracking-tight dark:text-slate-100">SmartUni Portal</span>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500">Enterprise Multi-Tenant Portal</p>
+          <div className="w-full overflow-hidden">
+            <RiphahLogo variant="horizontal" size="sm" />
           </div>
         ) : (
-          <div className="mx-auto font-black text-sky-600 dark:text-sky-400">SU</div>
+          <div className="mx-auto">
+            <RiphahLogo variant="icon" size="sm" />
+          </div>
         )}
       </div>
 

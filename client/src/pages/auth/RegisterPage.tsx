@@ -7,7 +7,8 @@ import { authService } from '../../services/authService.js';
 import { UniversityOption } from '../../types/auth.js';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '../../components/ui/card.js';
 import { Button } from '../../components/ui/button.js';
-import { GraduationCap, Eye, EyeOff, Lock, Mail, User, Building, AlertCircle, ShieldAlert } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail, User, Building, AlertCircle, ShieldAlert } from 'lucide-react';
+import { RiphahLogo } from '../../components/common/RiphahLogo.js';
 
 const registerFormSchema = z
   .object({
@@ -124,23 +125,18 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-[85vh] items-center justify-center py-10 px-4">
-      <div className="w-full max-w-lg space-y-6">
+    <div className="flex min-h-[85vh] items-center justify-center py-10 px-4 riphah-watermark-overlay">
+      <div className="w-full max-w-lg space-y-6 relative z-10 animate-fade-in">
         <div className="text-center space-y-2">
-          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-600 text-white shadow-lg shadow-sky-600/30">
-            <GraduationCap className="h-7 w-7" />
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Create Portal Account
-          </h1>
-          <p className="text-xs text-slate-500">
-            Register as a Student or Faculty Member in SmartUni
+          <RiphahLogo variant="full" size="lg" />
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Register as a Student or Faculty Member in Riphah International University
           </p>
         </div>
 
-        <Card className="shadow-lg border-slate-200">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-lg text-slate-800">Academic Registration</CardTitle>
+        <Card className="shadow-xl border-amber-200/50 dark:border-amber-500/20 riphah-glass">
+          <CardHeader className="pb-3 border-b border-slate-100 dark:border-slate-800/80">
+            <CardTitle className="text-lg text-slate-900 dark:text-amber-300 font-serif">Academic Registration</CardTitle>
             <CardDescription className="text-xs">
               Fill in your university-affiliated credentials
             </CardDescription>

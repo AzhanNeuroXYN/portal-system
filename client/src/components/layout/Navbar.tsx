@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Menu, GraduationCap, Moon, Sun, LogOut, LogIn, UserPlus } from 'lucide-react';
+import { Menu, Moon, Sun, LogOut, LogIn, UserPlus } from 'lucide-react';
+import { RiphahLogo } from '../common/RiphahLogo.js';
 import { useAppStore } from '../../store/useAppStore.js';
 import { useThemeStore } from '../../store/themeStore.js';
 import { useAuthStore, getRoleDashboardPath } from '../../store/useAuthStore.js';
@@ -49,13 +50,11 @@ export const Navbar: React.FC = () => {
         >
           <Menu className="h-5 w-5" />
         </Button>
-        <Link to="/" className="flex items-center gap-2 font-bold text-sky-800 text-lg dark:text-sky-400">
-          <GraduationCap className="h-6 w-6 text-sky-600 dark:text-sky-400" />
-          <span className="hidden sm:inline">SmartUni Portal</span>
-          <span className="sm:hidden">SmartUni</span>
+        <Link to="/" className="flex items-center gap-2 hover:opacity-95 transition-opacity">
+          <RiphahLogo variant="horizontal" size="sm" />
         </Link>
-        <Badge variant="outline" className="text-[10px] uppercase tracking-wider text-slate-500 border-slate-300 dark:text-slate-400 dark:border-slate-700 hidden md:inline-flex">
-          Step 14 Active
+        <Badge variant="outline" className="text-[10px] uppercase tracking-wider text-amber-700 border-amber-300/80 bg-amber-50/60 dark:text-amber-300 dark:border-amber-700/60 dark:bg-amber-950/40 hidden lg:inline-flex">
+          Official Portal
         </Badge>
       </div>
 
